@@ -1,0 +1,7 @@
+Put the site files here:
+
+  photo.jpg       profile photo (square, at least 400x400)
+  mastercard.jpg  Mastercard logo
+  ibm.webp         IBM logo
+
+If a file is missing, the site shows the text or initials instead.

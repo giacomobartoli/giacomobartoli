@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Giacomo Bartoli</title>
+<meta name="description" content="Giacomo Bartoli: experience, publications and awards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf8; --fg:#101114; --mut:#6b6e76; --line:#e2e2dc; --acc:#2547ff; --tint:#eaeeff;
+  --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace; --disp:'Space Grotesk','Inter',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+
+.page{max-width:1040px;margin:0 auto;padding:72px 24px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:72px}
+
+/* Profilo */
+.side{position:sticky;top:72px;align-self:start;display:flex;flex-direction:column;gap:20px}
+.photo{width:152px;height:152px;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;
+  font:500 40px var(--disp);color:var(--mut);border:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.side h1{margin:0;font:700 28px/1.1 var(--disp);letter-spacing:-.02em}
+.side .role{margin:6px 0 0;color:var(--mut);font-size:15px}
+.loc{margin:10px 0 0;display:flex;align-items:center;gap:6px;font:400 12px var(--mono);color:var(--mut)}
+.loc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:821px){.side{align-items:center;text-align:center}.side .loc,.side .social{justify-content:center}}
+.social{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--mut);transition:color .2s,border-color .2s,transform .2s}
+.social a:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.social svg{width:18px;height:18px;fill:currentColor}
+.social svg.st{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Contenuto */
+main{display:flex;flex-direction:column;gap:64px;min-width:0}
+h2{margin:0 0 8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.intro{margin:0;font:500 clamp(22px,3vw,28px)/1.35 var(--disp);letter-spacing:-.01em;max-width:30em}
+
+/* Esperienze */
+.jobs{list-style:none;margin:0;padding:0}
+.job{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--acc);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.job:hover::before{width:100%}
+.logo{width:64px;height:64px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
+  font:700 13px var(--disp);letter-spacing:-.02em;color:var(--mut);filter:grayscale(1);opacity:.75;
+  transition:filter .3s,opacity .3s,transform .3s,color .3s,border-color .3s,background .3s}
+.logo img{width:70%;height:70%;object-fit:contain;mix-blend-mode:multiply}
+.job:hover .logo,.job:focus-within .logo{filter:none;opacity:1;transform:scale(1.06) rotate(-3deg);border-color:transparent}
+.job[data-brand="mastercard"]:hover .logo{background:#fff3ea;color:#eb001b}
+.job[data-brand="ibm"]:hover .logo{background:#e8eeff;color:#0f62fe}
+.job h3{margin:0;font:700 20px/1.2 var(--disp);letter-spacing:-.01em}
+.job p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.job time{font:400 13px var(--mono);color:var(--mut);white-space:nowrap;transition:color .2s}
+.job:hover > time{color:var(--acc)}
+.roles{grid-column:2/-1;list-style:none;margin:4px 0 0;padding:0 0 0 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.roles li{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px}
+.roles li::before{content:"";position:absolute;left:-22px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--mut);transition:background .2s,border-color .2s}
+.roles li:hover::before{background:var(--acc);border-color:var(--acc)}
+.roles time{font:400 12px var(--mono);color:var(--mut);padding-top:3px}
+.roles b{font-weight:500;font-size:15px;justify-self:start;transition:background .2s,color .2s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.roles li{cursor:default}
+.roles li:hover b,.roles li:focus-within b,.roles li.open b{background:var(--tint);color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+
+/* Pop-up a fumetto */
+.pop{position:absolute;z-index:10;left:186px;bottom:calc(100% + 12px);width:min(360px,calc(100vw - 48px));background:var(--fg);color:#fff;
+  border-radius:4px;padding:16px 18px;font-size:14px;line-height:1.55;box-shadow:0 12px 30px rgba(16,17,20,.18);
+  opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;
+  transition:opacity .2s,transform .2s,visibility .2s}
+.pop::after{content:"";position:absolute;left:26px;bottom:-7px;width:14px;height:14px;background:var(--fg);transform:rotate(45deg)}
+.pop span{display:block;margin-bottom:4px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8ea2ff}
+.roles li:hover .pop,.roles li:focus-within .pop,.roles li.open .pop{opacity:1;visibility:visible;transform:none}
+
+/* Altro */
+.more{display:flex;flex-direction:column;gap:44px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list span{font:400 13px var(--mono);color:var(--mut);padding-top:2px}
+.list b{font-weight:500;display:block;transition:color .2s}
+.list li:hover b{color:var(--acc)}
+.list b a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s}
+.list li:hover b a{text-decoration-color:var(--acc)}
+.list small a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.list small a:hover{color:var(--acc);text-decoration-color:var(--acc)}
+.list.badges li{grid-template-columns:80px minmax(0,1fr);align-items:center;gap:20px}
+.bd{display:block;width:80px;height:80px}
+.bd img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s}
+.list.badges li:hover .bd img{transform:scale(1.08) rotate(-3deg)}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:6px}
+.head h3{margin:0}
+.btn{display:inline-flex;align-items:center;gap:6px;font:400 12px var(--mono);color:var(--mut);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;transition:color .2s,border-color .2s,background .2s}
+.btn:hover{color:var(--acc);border-color:var(--acc);background:var(--tint)}
+.list small{color:var(--mut);font-size:14px}
+.more h3{margin:0 0 6px;font:700 20px var(--disp);letter-spacing:-.01em}
+
+footer{font:400 12px var(--mono);color:var(--mut)}
+
+@media(max-width:820px){
+  .page{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:48px}
+  .side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px 24px}
+  .side .id{flex:1 1 200px}
+  .social{flex:1 1 100%}
+  .pop{left:0;width:min(360px,calc(100vw - 150px))}
+}
+@media(max-width:520px){
+  .job{grid-template-columns:48px minmax(0,1fr);gap:6px 14px}
+  .logo{width:48px;height:48px;grid-row:span 2}
+  .job > time{grid-column:2}
+  .roles li{grid-template-columns:minmax(0,1fr)}
+  .pop{width:calc(100vw - 128px)}
+  .list li{grid-template-columns:1fr;gap:2px}
+  .list.badges li{grid-template-columns:64px minmax(0,1fr);gap:14px}
+  .bd{width:64px;height:64px}
+}
+footer{position:relative}
+footer .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+footer .ghost{visibility:hidden}
+footer .typed{position:absolute;left:0;top:0;right:0}
+footer .typed.on::after{content:"";display:inline-block;width:6px;height:1.1em;margin-left:2px;vertical-align:-2px;background:var(--acc);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+/* Do-not-press button */
+.dnp-wrap{display:flex;justify-content:center;padding-top:4px}
+.dnp-base{width:124px;height:124px;border-radius:50%;background:#ececE6;border:1px solid #cfcfc6;display:grid;place-items:center;margin-top:12px}
+#dnp{width:88px;height:88px;border:0;border-radius:50%;background:#d12a2a;color:#fff;font:500 10px/1.35 var(--mono);letter-spacing:.12em;cursor:pointer;
+  box-shadow:inset 0 -6px 0 #9c1c1c;transition:transform .1s,box-shadow .1s}
+#dnp:hover{transform:translateY(2px);box-shadow:inset 0 -3px 0 #9c1c1c}
+#dnp:active{transform:translateY(5px);box-shadow:inset 0 0 0 #9c1c1c}
+#dnp:focus-visible{outline-offset:6px}
+#boot{position:fixed;inset:0;z-index:1000;background:#000;color:#c0c0c0;font:16px 'Courier New',Courier,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#boot p{margin:0}
+#boot .bar{width:220px;height:20px;border:2px solid #c0c0c0;padding:2px}
+#boot .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#0000a8 0 10px,#000 10px 12px);animation:bootbar 1.6s steps(14) forwards}
+@keyframes bootbar{to{width:100%}}
+
+/* ===== Windows 95 mode ===== */
+.w95-title,.w95-ui,.w95-dlg{display:none}
+html.win95{--sans:Tahoma,Verdana,Geneva,Arial,sans-serif;--disp:Tahoma,Verdana,Geneva,Arial,sans-serif;--mono:'Courier New',Courier,monospace;
+  --bg:#c0c0c0;--fg:#000;--mut:#404040;--line:#808080;--acc:#000080;--tint:#000080;
+  --raised:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+  --sunken:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+html.win95 *,html.win95 *::before,html.win95 *::after{border-radius:0!important;transition:none!important;animation:none!important;text-shadow:none}
+html.win95 body{background:#008080;font:13px/1.45 var(--sans);color:#000;-webkit-font-smoothing:none;padding-block:12px 48px;cursor:default}
+html.win95 ::selection{background:#000080;color:#fff}
+html.win95 .page{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;max-width:1000px;width:100%;margin:0 auto;padding:3px;background:#c0c0c0;box-shadow:var(--raised)}
+html.win95 .w95-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 13px var(--sans);padding:3px 4px;min-width:0}
+html.win95 .w95-title > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.win95 .ctl{display:flex;flex:none}
+html.win95 .ctl button,html.win95 .dlg-x{all:unset;box-sizing:border-box;width:18px;height:16px;margin-left:2px;background:#c0c0c0;box-shadow:var(--raised);color:#000;font:700 12px/16px Arial,sans-serif;text-align:center;cursor:pointer}
+html.win95 .ctl button:active,html.win95 .dlg-x:active{box-shadow:var(--sunken)}
+html.win95 .side{margin:14px;position:static;align-items:center;text-align:center}
+html.win95 main{background:#fff;box-shadow:var(--sunken);margin:8px 8px 8px 0;padding:20px 24px;gap:36px}
+html.win95 h1{font:700 20px/1.2 var(--sans)}
+html.win95 .role,html.win95 .loc{color:#404040}
+html.win95 h2{display:block;background:#000080;color:#fff;font:700 12px var(--sans);letter-spacing:0;text-transform:none;padding:2px 6px;margin-bottom:10px}
+html.win95 .intro{font:400 16px/1.45 var(--sans)}
+html.win95 .photo{border:0;box-shadow:var(--sunken);background:#fff;width:140px;height:140px}
+html.win95 .social a,html.win95 .btn{border:0;background:#c0c0c0;color:#000;box-shadow:var(--raised);transform:none}
+html.win95 .social a:hover,html.win95 .btn:hover{color:#000;background:#c0c0c0;border:0;transform:none}
+html.win95 .social a:active,html.win95 .btn:active{box-shadow:var(--sunken)}
+html.win95 .job{border-top:1px dotted #808080}
+html.win95 .job:last-child{border-bottom:1px dotted #808080}
+html.win95 .job::before{display:none}
+html.win95 .logo,html.win95 .job:hover .logo,html.win95 .job:focus-within .logo{border:0;box-shadow:var(--sunken);background:#fff;filter:none;opacity:1;transform:none;color:#000}
+html.win95 .job h3{font:700 16px var(--sans)}
+html.win95 .roles{border-left:1px dotted #808080}
+html.win95 .roles li::before{background:#c0c0c0;border:1px solid #000}
+html.win95 .roles li:hover b,html.win95 .roles li:focus-within b,html.win95 .roles li.open b{background:#000080;color:#fff;text-decoration:none}
+html.win95 .roles li:hover time,html.win95 .job:hover > time{color:#000080}
+html.win95 .pop{background:#ffffe1;color:#000;border:1px solid #000;box-shadow:none;font-size:12px}
+html.win95 .pop::after{display:none}
+html.win95 .pop span{color:#000080}
+html.win95 .more h3{font:700 16px var(--sans)}
+html.win95 .list li,html.win95 .list li:last-child{border-color:#c0c0c0;border-top-style:dotted;border-top-color:#808080}
+html.win95 .list li:hover b,html.win95 .list li:hover b a{color:#000080}
+html.win95 .list b a,html.win95 .list small a{text-decoration-color:#808080}
+html.win95 .bd img{transform:none!important}
+html.win95 footer{font-family:var(--mono);color:#000}
+html.win95 footer .typed.on::after{background:#000;width:8px}
+html.win95 .dnp-wrap{display:none}
+html.win95 ::-webkit-scrollbar{width:16px;height:16px;background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
+html.win95 ::-webkit-scrollbar-thumb{background:#c0c0c0;box-shadow:var(--raised)}
+
+html.win95 .w95-task{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:100;height:36px;align-items:center;gap:6px;
+  padding:3px 4px calc(3px + env(safe-area-inset-bottom,0px));background:#c0c0c0;box-shadow:inset 0 2px #fff,0 -1px #808080;font:13px var(--sans)}
+.w95-task .start{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#c0c0c0;box-shadow:var(--raised);font:700 13px Tahoma,Arial,sans-serif;cursor:pointer;color:#000}
+.w95-task .start:active,.w95-task .start[aria-expanded="true"]{box-shadow:var(--sunken)}
+.w95-task .start i{width:16px;height:14px;background:conic-gradient(#e33 0 25%,#3b3 0 50%,#fd3 0 75%,#36e 0)}
+.w95-task .tb-win{flex:1 1 auto;max-width:240px;height:28px;display:flex;align-items:center;padding:0 10px;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px;box-shadow:var(--sunken);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#000}
+.w95-task .tray{margin-left:auto;height:28px;display:flex;align-items:center;padding:0 12px;box-shadow:var(--sunken);color:#000}
+.smenu{position:absolute;left:2px;bottom:36px;width:230px;display:flex;background:#c0c0c0;box-shadow:var(--raised);padding:3px;color:#000}
+.smenu[hidden]{display:none}
+.smenu .band{background:linear-gradient(0deg,#000080,#1084d0);color:#c0c0c0;width:28px;display:flex;align-items:flex-end;justify-content:center;padding:6px 0;writing-mode:vertical-rl;transform:rotate(180deg);font:400 20px Tahoma,Arial,sans-serif}
+.smenu .band b{color:#fff;margin-top:4px}
+.smenu ul{list-style:none;margin:0;padding:2px 0;flex:1}
+.smenu li{padding:8px 14px;font:13px Tahoma,Arial,sans-serif}
+.smenu li:not(.sep):not(:has(button)){color:#404040}
+.smenu li.sep{height:2px;padding:0;margin:4px 2px;border-top:1px solid #808080;border-bottom:1px solid #fff}
+.smenu li:hover:has(button){background:#000080}
+.smenu button{all:unset;display:block;width:100%;cursor:pointer;color:#000}
+.smenu li:hover button{color:#fff}
+
+html.win95 .w95-dlg{display:block;position:fixed;z-index:200;left:50%;top:22%;transform:translateX(-50%);width:min(400px,calc(100vw - 24px));background:#c0c0c0;box-shadow:var(--raised),4px 4px 0 rgba(0,0,0,.35);padding:3px;color:#000;font:13px/1.45 Tahoma,Arial,sans-serif}
+html.win95 .w95-dlg[hidden]{display:none}
+.w95-dlg .dh{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:3px 4px}
+.w95-dlg .db{display:flex;gap:14px;padding:16px 14px 6px}
+.w95-dlg .ico{flex:none;width:36px;height:36px;background:#000080;color:#fff;font:700 24px/36px 'Times New Roman',serif;text-align:center}
+.w95-dlg p{margin:0 0 8px}
+.w95-dlg label{display:flex;gap:6px;align-items:center;padding:4px 14px 0;font-size:12px}
+.w95-dlg .df{display:flex;justify-content:center;padding:12px 0 10px}
+.w95-dlg .ok{all:unset;box-sizing:border-box;width:84px;height:26px;background:#c0c0c0;box-shadow:var(--raised);text-align:center;line-height:26px;cursor:pointer;outline:1px dotted transparent}
+.w95-dlg .ok:focus-visible{outline:1px dotted #000;outline-offset:-5px;box-shadow:var(--raised)}
+.w95-dlg .ok:active{box-shadow:var(--sunken)}
+@media(max-width:820px){
+  html.win95 .page{grid-template-columns:minmax(0,1fr)}
+  html.win95 .side{margin:14px 14px 4px;align-items:flex-start;text-align:left}
+  html.win95 main{margin:8px;padding:16px}
+  .w95-task .tb-win{display:none}
+}
+@media(prefers-reduced-motion:reduce){#dnp:hover{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="side">
+    <!-- Put your photo in assets/photo.jpg: initials are shown until it exists -->
+    <div class="photo" id="photo"><img src="assets/photo.jpg" alt="Giacomo Bartoli" onerror="this.remove();document.getElementById('photo').textContent='GB'"></div>
+    <div class="id">
+      <h1>Giacomo Bartoli</h1>
+      <p class="role">Cloud Solution Architect</p>
+      <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Milan, Italy</p>
+    </div>
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/in/giacomobartolism/" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a></li>
+      <li><a href="https://github.com/giacomobartoli" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="https://scholar.google.com/citations?user=R1Lt3ZMAAAAJ&amp;hl=it" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li>
+      <li><a href="mailto:giacomobartoli@aol.com" aria-label="Email" title="Email"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Profile</h2>
+      <p class="intro">One or two sentences about you: what you do, the problems you work on and what sets you apart.</p>
+    </section>
+
+    <section aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <ul class="jobs">
+        <!-- Logos: save assets/mastercard.jpg and assets/ibm.webp (or change the extension below) -->
+        <li class="job" data-brand="mastercard" tabindex="0">
+          <div class="logo"><img src="assets/mastercard.jpg" alt="" onerror="this.parentNode.textContent='Mastercard'"></div>
+          <div><h3>Mastercard</h3><p>Cloud Solution Architect - Managing Consultant | Innovation Group</p></div>
+          <time>2026 — Present</time>
+        </li>
+        <li class="job" data-brand="ibm" tabindex="0">
+          <div class="logo"><img src="assets/ibm.webp" alt="" onerror="this.parentNode.textContent='IBM'"></div>
+          <div><h3>IBM</h3><p>Four roles of growing responsibility, from intern to technical leader</p></div>
+          <time>2018 — 2026</time>
+          <ol class="roles">
+            <li tabindex="0"><time>Oct 2023 — Dec 2026</time><b>Managing Consultant · Solution Architect, Technical Leader</b>
+              <div class="pop" role="note"><span>Projects</span>Leads a team of 8 designing a data platform for a banking client. Defines the target architecture and coordinates delivery.</div></li>
+            <li tabindex="0"><time>May 2021 — Oct 2023</time><b>Senior Consultant · Solution Architect</b>
+              <div class="pop" role="note"><span>Projects</span>Integration of legacy systems with cloud services, cutting batch processing time by 35%.</div></li>
+            <li tabindex="0"><time>Jun 2019 — May 2021</time><b>Associate Developer</b>
+              <div class="pop" role="note"><span>Projects</span>Development of APIs and microservices to modernize a core application, with automated tests and CI/CD pipelines.</div></li>
+            <li tabindex="0"><time>Oct 2018 — Jun 2019</time><b>Associate Intern</b>
+              <div class="pop" role="note"><span>Projects</span>Internship alongside the development team: first project in production, an internal monitoring dashboard.</div></li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <section class="more" aria-labelledby="alt">
+      <h2 id="alt">More</h2>
+
+      <div>
+        <h3>Scientific publications</h3>
+        <ul class="list">
+          <li><span>2021</span><div><b><a href="https://arxiv.org/abs/2107.02007" target="_blank" rel="noopener">A serverless cloud integration for quantum computing</a></b><small>M. Grossi, L. Crippa, A. Aita, G. Bartoli, V. Sammarco, E. Picca, N. Said, F. Tramonto, F. Mattei · arXiv</small></div></li>
+          <li><span>2018</span><div><b><a href="https://core.ac.uk/display/211575920?recSetID=" target="_blank" rel="noopener">Edge AI: Deep Learning techniques for Computer Vision applied to embedded systems</a></b><small>G. Bartoli, D. Maltoni, V. Lomonaco</small></div></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Journal contributions</h3>
+        <ul class="list">
+          <li><span>2025</span><div><b>Journal of Systems Architecture</b><small>Reviewer</small></div></li>
+          <li><span>2025</span><div><b>Future Generation Computer Systems</b><small>Reviewer</small></div></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Awards and recognitions</h3>
+        <ul class="list">
+          <li><span>2023</span><div><b>Award name</b><small>Awarding organization</small></div></li>
+          <li><span>2020</span><div><b>Award name</b><small>Awarding organization</small></div></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="head">
+          <h3>Professional certifications</h3>
+          <a class="btn" href="https://www.credly.com/users/giacomo-bartoli2" target="_blank" rel="noopener">All badges on Credly <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="list badges">
+          <li><a class="bd" href="https://www.credly.com/earner/earned/badge/c1e9ecfe-5c02-4a1f-b6df-fa74da1c6d13" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images.credly.com/images/a197869d-20c1-4262-ac3d-6067ca1409a0/linkedin_thumb_badge-openca-master.png" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></a><div><b><a href="https://www.credly.com/earner/earned/badge/c1e9ecfe-5c02-4a1f-b6df-fa74da1c6d13" target="_blank" rel="noopener">Level 2 - Master Certified Solution Architect</a></b><small>Issued by <a href="https://www.credly.com/org/the-open-group" target="_blank" rel="noopener">The Open Group</a></small></div></li>
+          <li><a class="bd" href="https://www.credly.com/earner/earned/badge/2559bdef-0dfc-4e81-8038-eb4b8f7b3e62" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images.credly.com/images/5fee91a1-4db0-4659-8179-e7b39d8974b7/linkedin_thumb_Architect-Expert.png" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></a><div><b><a href="https://www.credly.com/earner/earned/badge/2559bdef-0dfc-4e81-8038-eb4b8f7b3e62" target="_blank" rel="noopener">Architect Profession Certification - Level 2 Expert</a></b><small>Issued by <a href="https://www.credly.com/org/ibm" target="_blank" rel="noopener">IBM</a></small></div></li>
+          <li><a class="bd" href="https://www.credly.com/earner/earned/badge/6cf6dc0d-97d1-4258-9aeb-88314af9106b" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://images.credly.com/images/10298344-5814-403f-bbff-eb7b08fc795d/linkedin_thumb_IBM-Generative-Agentic-AI-Expert---Architect.png" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></a><div><b><a href="https://www.credly.com/earner/earned/badge/6cf6dc0d-97d1-4258-9aeb-88314af9106b" target="_blank" rel="noopener">IBM Generative &amp; Agentic AI Expert - Architect</a></b><small>Issued by <a href="https://www.credly.com/org/ibm" target="_blank" rel="noopener">IBM</a></small></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>© 2026 Giacomo Bartoli · Made with ❤️ and OpenCode 🤖 · Hosted on GitHub Pages · Served statically, because not everything needs a cluster</footer>
+
+    <div class="dnp-wrap"><div class="dnp-base"><button type="button" id="dnp" aria-label="Do not press">DO NOT<br>PRESS</button></div></div>
+  </main>
+</div>
+<script>
+// No hover on phones: one tap opens the pop-up, another closes it
+document.querySelectorAll('.roles li').forEach(function(li){
+  li.addEventListener('click',function(){
+    var was=li.classList.contains('open');
+    document.querySelectorAll('.roles li.open').forEach(function(x){x.classList.remove('open')});
+    if(!was)li.classList.add('open');
+  });
+});
+
+// Footer: typing effect, played once, the first time the footer scrolls into view
+(function(){
+  var f=document.querySelector('footer');
+  if(!f||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var text=f.textContent.trim();
+  var chars=window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('en',{granularity:'grapheme'}).segment(text),function(x){return x.segment}):Array.from(text);
+  f.innerHTML='<span class="sr"></span><span class="ghost" aria-hidden="true"></span><span class="typed" aria-hidden="true"></span>';
+  f.querySelector('.sr').textContent=text;
+  f.querySelector('.ghost').textContent=text;
+  var typed=f.querySelector('.typed'),i=0;
+  function step(){
+    typed.textContent=chars.slice(0,++i).join('');
+    if(i<chars.length){setTimeout(step,14+Math.random()*22)}else{typed.classList.remove('on')}
+  }
+  new IntersectionObserver(function(entries,obs){
+    if(entries[0].isIntersecting){obs.disconnect();typed.classList.add('on');step()}
+  },{threshold:1}).observe(f);
+})();
+
+// DO NOT PRESS: Windows 95 mode
+(function(){
+  var root=document.documentElement,btn=document.getElementById('dnp'),built=false,timer=null;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){return document.getElementById(id)}
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){var d=new Date(),c=$('w95clock');if(c)c.textContent=pad(d.getHours())+':'+pad(d.getMinutes())}
+  function build(){
+    var page=document.querySelector('.page'),t=document.createElement('div');
+    t.className='w95-title';
+    t.innerHTML='<span>C:\\WINDOWS\\Desktop\\Giacomo Bartoli - CV.EXE</span><span class="ctl"><button type="button" aria-label="Minimize">_</button><button type="button" aria-label="Maximize">&#9633;</button><button type="button" id="w95x" aria-label="Close and go back to the modern look">&times;</button></span>';
+    page.insertBefore(t,page.firstChild);
+    var bar=document.createElement('div');
+    bar.className='w95-ui w95-task';
+    bar.innerHTML='<button type="button" class="start" id="w95start" aria-expanded="false" aria-controls="w95menu"><i></i>Start</button><span class="tb-win">Giacomo Bartoli - CV.EXE</span><span class="tray" id="w95clock"></span>'+
+      '<div class="smenu" id="w95menu" hidden><div class="band"><b>Windows</b>95</div><ul><li>Programs</li><li>Documents</li><li>Settings</li><li>Find</li><li class="sep"></li><li><button type="button" id="w95off">Shut Down&hellip; (back to 2026)</button></li></ul></div>';
+    document.body.appendChild(bar);
+    var dlg=document.createElement('div');
+    dlg.className='w95-dlg';dlg.id='w95dlg';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-label','Welcome to Windows 95');dlg.hidden=true;
+    dlg.innerHTML='<div class="dh"><span>Welcome to Windows 95</span><button type="button" class="dlg-x" id="w95dx" aria-label="Close">&times;</button></div>'+
+      '<div class="db"><div class="ico" aria-hidden="true">i</div><div><p><b>Did you know?</b></p><p>You were told not to press it. Fun fact: a serverless function is just a CGI script with a better marketing team.</p></div></div>'+
+      '<label><input type="checkbox" disabled> Show this Welcome Screen next time you start Windows</label>'+
+      '<div class="df"><button type="button" class="ok" id="w95ok">OK</button></div>';
+    document.body.appendChild(dlg);
+    $('w95x').addEventListener('click',leave);
+    $('w95off').addEventListener('click',leave);
+    $('w95ok').addEventListener('click',function(){dlg.hidden=true});
+    $('w95dx').addEventListener('click',function(){dlg.hidden=true});
+    $('w95start').addEventListener('click',function(e){
+      e.stopPropagation();
+      var m=$('w95menu'),open=m.hidden;m.hidden=!open;this.setAttribute('aria-expanded',open)
+    });
+    document.addEventListener('click',function(e){
+      var m=$('w95menu');if(m&&!m.hidden&&!m.contains(e.target)){m.hidden=true;$('w95start').setAttribute('aria-expanded','false')}
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){dlg.hidden=true;var m=$('w95menu');m.hidden=true;$('w95start').setAttribute('aria-expanded','false')}
+    });
+    built=true;
+  }
+  function enter(){
+    if(!built)build();
+    root.classList.add('win95');
+    tick();clearInterval(timer);timer=setInterval(tick,15000);
+    $('w95dlg').hidden=false;$('w95menu').hidden=true;
+    window.scrollTo(0,0);
+    setTimeout(function(){$('w95ok').focus()},0);
+  }
+  function leave(){
+    root.classList.remove('win95');
+    clearInterval(timer);
+    $('w95dlg').hidden=true;$('w95menu').hidden=true;
+    window.scrollTo(0,0);
+    btn.focus({preventScroll:true});
+  }
+  btn.addEventListener('click',function(){
+    if(root.classList.contains('win95')||$('boot'))return;
+    if(reduce){enter();return}
+    var b=document.createElement('div');
+    b.id='boot';b.setAttribute('aria-hidden','true');
+    b.innerHTML='<p>Starting Windows 95...</p><div class="bar"><i></i></div>';
+    document.body.appendChild(b);
+    setTimeout(function(){b.remove();enter()},1800);
+  });
+})();
+</script>
+</body>
+</html>
