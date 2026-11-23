@@ -44,6 +44,9 @@ main{display:flex;flex-direction:column;gap:64px;min-width:0}
 h2{margin:0 0 8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 .intro{margin:0;font:500 clamp(22px,3vw,28px)/1.35 var(--disp);letter-spacing:-.01em;max-width:30em}
 
+.quote{margin:0}
+.quote .by{margin:14px 0 0;font:400 12px var(--mono);letter-spacing:.04em;color:var(--mut)}
+
 /* Esperienze */
 .jobs{list-style:none;margin:0;padding:0}
 .job{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
@@ -71,11 +74,13 @@ h2{margin:0 0 8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:
 .roles li:hover b,.roles li:focus-within b,.roles li.open b{background:var(--tint);color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 
 /* Pop-up a fumetto */
-.pop{position:absolute;z-index:10;left:186px;bottom:calc(100% + 12px);width:min(360px,calc(100vw - 48px));background:var(--fg);color:#fff;
+.pop{position:absolute;z-index:10;left:186px;bottom:calc(100% + 12px);width:min(470px,calc(100vw - 48px));background:var(--fg);color:#fff;
   border-radius:4px;padding:16px 18px;font-size:14px;line-height:1.55;box-shadow:0 12px 30px rgba(16,17,20,.18);
   opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;
   transition:opacity .2s,transform .2s,visibility .2s}
 .pop::after{content:"";position:absolute;left:26px;bottom:-7px;width:14px;height:14px;background:var(--fg);transform:rotate(45deg)}
+.pop p.pt{margin:8px 0 0;padding-left:14px;position:relative;font-size:13px}
+.pop p.pt::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:#8ea2ff}
 .pop span{display:block;margin-bottom:4px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8ea2ff}
 .roles li:hover .pop,.roles li:focus-within .pop,.roles li.open .pop{opacity:1;visibility:visible;transform:none}
 
@@ -109,7 +114,7 @@ footer{font:400 12px var(--mono);color:var(--mut)}
   .side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px 24px}
   .side .id{flex:1 1 200px}
   .social{flex:1 1 100%}
-  .pop{left:0;width:min(360px,calc(100vw - 150px))}
+  .pop{left:0;width:min(440px,calc(100vw - 150px))}
 }
 @media(max-width:520px){
   .job{grid-template-columns:48px minmax(0,1fr);gap:6px 14px}
@@ -251,7 +256,10 @@ html.win95 .w95-dlg[hidden]{display:none}
   <main>
     <section>
       <h2>Profile</h2>
-      <p class="intro">One or two sentences about you: what you do, the problems you work on and what sets you apart.</p>
+      <blockquote class="quote">
+        <p class="intro" id="quote-text">“Simplicity is prerequisite for reliability.”</p>
+        <p class="by" id="quote-by">— Edsger W. Dijkstra</p>
+      </blockquote>
     </section>
 
     <section aria-labelledby="exp">
@@ -261,7 +269,7 @@ html.win95 .w95-dlg[hidden]{display:none}
         <li class="job" data-brand="mastercard" tabindex="0">
           <div class="logo"><img src="assets/mastercard.jpg" alt="" onerror="this.parentNode.textContent='Mastercard'"></div>
           <div><h3>Mastercard</h3><p>Cloud Solution Architect - Managing Consultant | Innovation Group</p></div>
-          <time>2026 — Present</time>
+          <time>2027 — Present</time>
         </li>
         <li class="job" data-brand="ibm" tabindex="0">
           <div class="logo"><img src="assets/ibm.webp" alt="" onerror="this.parentNode.textContent='IBM'"></div>
@@ -269,13 +277,13 @@ html.win95 .w95-dlg[hidden]{display:none}
           <time>2018 — 2026</time>
           <ol class="roles">
             <li tabindex="0"><time>Oct 2023 — Dec 2026</time><b>Managing Consultant · Solution Architect, Technical Leader</b>
-              <div class="pop" role="note"><span>Projects</span>Leads a team of 8 designing a data platform for a banking client. Defines the target architecture and coordinates delivery.</div></li>
+              <div class="pop" role="note"><span>Highlights</span><p class="pt">Manager of a team of 10 direct reports across Rome and Milan.</p><p class="pt">Designed and built a generative AI solution for a government ministry to support the pre-legislative process: connected directly to the data sources, it reads amendments, identifies requests for changes and opinions, classifies them against a shared taxonomy, finds the prevailing opinion and drafts the final opinion. Built on Azure and OpenAI technologies.</p><p class="pt">Designed and implemented a Responsible AI solution for a major energy company: it centralizes assessments and the inventory of AI use cases, determines the risk level under the EU AI Act and monitors model drift for high-risk use cases.</p><p class="pt">Supported the offering and enablement of IBM Enterprise Advantage, IBM Consulting's cloud-agnostic agentic AI platform, with pitches to clients across Europe (Germany, France, UK and Ireland, Italy).</p></div></li>
             <li tabindex="0"><time>May 2021 — Oct 2023</time><b>Senior Consultant · Solution Architect</b>
-              <div class="pop" role="note"><span>Projects</span>Integration of legacy systems with cloud services, cutting batch processing time by 35%.</div></li>
+              <div class="pop" role="note"><span>Highlights</span><p class="pt">Designed and delivered an AI solution for a major energy company that classifies emails, extracts the relevant information and triggers RPA bots on UiPath.</p><p class="pt">Built a system for a gas infrastructure operator that reads unstructured contract data (value, eroded amount, parties involved, penalties, clauses and more), fully integrated with SAP and FileNet.</p><p class="pt">Designed and built Esopia, the first platform to use Machine Learning for near-miss incident analysis. Today it is the world's third largest repository for near-miss studies.</p></div></li>
             <li tabindex="0"><time>Jun 2019 — May 2021</time><b>Associate Developer</b>
-              <div class="pop" role="note"><span>Projects</span>Development of APIs and microservices to modernize a core application, with automated tests and CI/CD pipelines.</div></li>
+              <div class="pop" role="note"><span>Highlights</span><p class="pt">Designed and built a virtual assistant for the customers of a national bank.</p><p class="pt">Implemented the integration layer that connects the assistant to the banking systems (TypeScript, hosted on Kubernetes).</p><p class="pt">Still the first point of contact for customer service today, handling 15,000 requests per month, fully integrated with the bank's operating model.</p></div></li>
             <li tabindex="0"><time>Oct 2018 — Jun 2019</time><b>Associate Intern</b>
-              <div class="pop" role="note"><span>Projects</span>Internship alongside the development team: first project in production, an internal monitoring dashboard.</div></li>
+              <div class="pop" role="note"><span>Highlights</span>Contributed to Machine Learning and IoT proposals for gas leakage detection and prediction systems.</div></li>
           </ol>
         </li>
       </ul>
@@ -353,6 +361,21 @@ document.querySelectorAll('.roles li').forEach(function(li){
   new IntersectionObserver(function(entries,obs){
     if(entries[0].isIntersecting){obs.disconnect();typed.classList.add('on');step()}
   },{threshold:1}).observe(f);
+})();
+
+// Profile quote: a different one on every reload
+(function(){
+  var quotes=[
+    ['Simplicity is prerequisite for reliability.','Edsger W. Dijkstra'],
+    ["A distributed system is one in which the failure of a computer you didn't even know existed can render your own computer unusable.",'Leslie Lamport'],
+    ['Simple things should be simple, complex things should be possible.','Alan Kay']
+  ];
+  var key='cv-last-quote',last=-1,i;
+  try{last=parseInt(localStorage.getItem(key),10);if(isNaN(last))last=-1}catch(e){}
+  do{i=Math.floor(Math.random()*quotes.length)}while(i===last&&quotes.length>1);
+  try{localStorage.setItem(key,String(i))}catch(e){}
+  document.getElementById('quote-text').textContent='“'+quotes[i][0]+'”';
+  document.getElementById('quote-by').textContent='— '+quotes[i][1];
 })();
 
 // DO NOT PRESS: Windows 95 mode
